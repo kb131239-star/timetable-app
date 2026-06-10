@@ -1,0 +1,72 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+@import "tailwindcss";
+
+@theme {
+  /* Cute Pastel Palette */
+  --color-peach: #FFECE8;
+  --color-peach-text: #FF8A7A;
+  --color-honey: #FFFDF0;
+  --color-honey-text: #D4AF37;
+  --color-mint: #E8F7F2;
+  --color-mint-text: #4ED0A6;
+  --color-indigo-pastel: #EEF2FF;
+  --color-indigo-pastel-text: #6366F1;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #334155;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .cute-card {
+    @apply bg-white rounded-[32px] shadow-xl shadow-slate-200/50 border border-slate-100 p-8;
+  }
+  
+  .cute-input {
+    @apply bg-slate-50 border border-slate-100 rounded-2xl px-5 py-3.5 focus:border-indigo-300 focus:ring-4 focus:ring-indigo-500/5 transition-all outline-none text-slate-700 font-medium;
+  }
+
+  .btn-cute-primary {
+    @apply px-6 py-3.5 rounded-2xl bg-slate-900 text-white font-bold hover:bg-black active:scale-[0.98] transition-all shadow-lg shadow-slate-200;
+  }
+
+  .btn-cute-secondary {
+    @apply px-6 py-3.5 rounded-2xl bg-slate-100 text-slate-500 font-bold hover:bg-slate-200 active:scale-[0.98] transition-all;
+  }
+
+  .badge-peach { @apply text-[10px] font-bold text-peach-text bg-peach px-2.5 py-1 rounded-full uppercase tracking-wider; }
+  .badge-honey { @apply text-[10px] font-bold text-honey-text bg-honey px-2.5 py-1 rounded-full uppercase tracking-wider; }
+  .badge-mint { @apply text-[10px] font-bold text-mint-text bg-mint px-2.5 py-1 rounded-full uppercase tracking-wider; }
+  .badge-indigo { @apply text-[10px] font-bold text-indigo-pastel-text bg-indigo-pastel px-2.5 py-1 rounded-full uppercase tracking-wider; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #cbd5e1;
+}
+
+.dynamic-spacing > * + * {
+  @apply mt-6;
+}
