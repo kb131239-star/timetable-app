@@ -54,7 +54,7 @@ export default function DualView({ blocks, onBlocksChange, onBlockClick }: Props
                <h3 className="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em]">Circular Chart</h3>
                <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center text-xs">📊</div>
             </div>
-            <CircularTimetable blocks={blocks} onBlocksChange={onBlocksChange} />
+            <CircularTimetable blocks={blocks} onBlocksChange={onBlocksChange} onBlockClick={onBlockClick} />
           </div>
         )}
 

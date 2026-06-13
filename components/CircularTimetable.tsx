@@ -124,6 +124,7 @@ export default function CircularTimetable({ blocks, onBlocksChange }: Props) {
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
       if (!dragRef.current) return;
+      dragRef.current.hasMoved = true;
       const [sx, sy] = getSVGPoint(e.clientX, e.clientY);
       const cursorMin = xyToMin(sx, sy);
       let newStart = cursorMin - dragRef.current.offsetMin;
@@ -141,9 +142,12 @@ export default function CircularTimetable({ blocks, onBlocksChange }: Props) {
     [blocks, getSVGPoint, onBlocksChange]
   );
 
-  const handlePointerUp = useCallback(() => {
+  const handlePointerUp = useCallback((e: React.PointerEvent) => {
+    if (dragRef.current && !dragRef.current.hasMoved) {
+      onBlockClick(dragRef.current.blockId);
+    }
     dragRef.current = null;
-  }, []);
+  }, [onBlockClick]);
 
   return (
     <div className="flex flex-col items-center">

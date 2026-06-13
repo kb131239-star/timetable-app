@@ -169,11 +169,7 @@ export function generateSchedule(settings: Settings): Block[] {
     const overlapsSleep =
       sleepEnd <= 1440
         ? !(mealEnd <= sleepMin || slot.startMin >= sleepEnd)
-        : !(
-            (mealEnd <= sleepMin && slot.startMin >= sleepEnd - 1440) === false
-              ? mealEnd <= sleepMin || slot.startMin >= sleepEnd - 1440
-              : false
-          );
+        : !(mealEnd <= sleepMin && slot.startMin >= sleepEnd - 1440);
 
     if (!overlapsSleep) {
       blocks.push({

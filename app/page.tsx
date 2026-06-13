@@ -40,6 +40,10 @@ export default function Home() {
     setToday(now.toLocaleDateString("ko-KR", { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }));
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [wizardStep]);
+
   function handleGenerate() {
     const raw = generateSchedule(settings);
     const withFlags = markOverlaps(raw);

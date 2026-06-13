@@ -20,14 +20,16 @@ export default function DraggableTimeline({ blocks, onBlocksChange, onBlockClick
   const [items, setItems] = useState<Block[]>([]);
 
   useEffect(() => {
-    // 시간 순으로 정렬하여 초기값 설정
-    setItems([...blocks].sort((a, b) => a.startMin - b.startMin));
+    // 블록 ID 목록이 바뀌었을 때만 (생성/삭제 등) 초기화
+    const currentIds = items.map(it => it.id).sort().join(',');
+    const newIds = blocks.map(it => it.id).sort().join(',');
+    
+    if (currentIds !== newIds) {
+      setItems([...blocks].sort((a, b) => a.startMin - b.startMin));
+    }
   }, [blocks]);
 
   const handleReorder = (newOrder: Block[]) => {
-    // 드래그 후 정렬된 순서대로 시간을 재배치할지, 아니면 순서만 바꿀지 결정 필요
-    // 여기서는 순서만 바꾸고, 실제 데이터의 startMin은 유지하되 뷰만 정렬된 상태로 보여줍니다.
-    // (만약 시간까지 자동으로 재계산하고 싶다면 여기서 startMin을 업데이트해야 함)
     setItems(newOrder);
     onBlocksChange(newOrder);
   };
@@ -56,29 +58,31 @@ export default function DraggableTimeline({ blocks, onBlocksChange, onBlockClick
             value={item}
             className={`flex items-center gap-4 p-4 rounded-2xl border cursor-grab active:cursor-grabbing transition-shadow hover:shadow-md ${getCategoryColor(item.category)}`}
             whileDrag={{ scale: 1.02, boxShadow: "0 20px 40px rgba(0,0,0,0.06)" }}
-            onClick={() => onBlockClick(item.id)}
           >
-            <div className="text-[11px] font-black w-14 opacity-60 tracking-tighter">
-              {minToTimeStr(item.startMin)}
-            </div>
-            <div className="flex-1 flex items-center justify-between min-w-0">
-              <div className="truncate pr-4">
-                <span className="text-[9px] font-black uppercase tracking-widest block opacity-50 mb-0.5">
-                  {item.category}
-                </span>
-                <span className="text-sm font-black truncate block">
-                  {item.label}
-                </span>
+            <div 
+              className="flex-1 flex items-center gap-4 min-w-0"
+              onClick={() => onBlockClick(item.id)}
+            >
+              <div className="text-[11px] font-black w-14 opacity-60 tracking-tighter shrink-0">
+                {minToTimeStr(item.startMin)}
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                 {item.completed && (
-                    <span className="w-5 h-5 bg-white/50 rounded-full flex items-center justify-center text-[10px]">
-                      ✅
-                    </span>
-                 )}
-                 <span className="text-slate-300 font-black opacity-30">☰</span>
+              <div className="flex-1 flex items-center justify-between min-w-0">
+                <div className="truncate pr-4">
+                  <span className="text-[9px] font-black uppercase tracking-widest block opacity-50 mb-0.5">
+                    {item.category}
+                  </span>
+                  <span className="text-sm font-black truncate block">
+                    {item.label}
+                  </span>
+                </div>
+                {item.completed && (
+                  <span className="w-5 h-5 bg-white/50 rounded-full flex items-center justify-center text-[10px] shrink-0">
+                    ✅
+                  </span>
+                )}
               </div>
             </div>
+            <div className="text-slate-300 font-black opacity-30 shrink-0">☰</div>
           </Reorder.Item>
         ))}
       </Reorder.Group>

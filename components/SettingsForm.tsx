@@ -47,8 +47,12 @@ export default function SettingsForm({ settings, onChange, onGenerate }: Props) 
     );
   }
 
-  const nextStep = () => setStep((s) => Math.min(s + 1, totalSteps));
-  const prevStep = () => setStep((s) => Math.max(s - 1, 1));
+  const nextStep = () => {
+    if (step < totalSteps) setStep(step + 1);
+  };
+  const prevStep = () => {
+    if (step > 1) setStep(step - 1);
+  };
 
   return (
     <div className="flex flex-col h-full">
@@ -114,7 +118,7 @@ export default function SettingsForm({ settings, onChange, onGenerate }: Props) 
                   key={val}
                   onClick={() => {
                     set("mode", val);
-                    setTimeout(nextStep, 300);
+                    nextStep();
                   }}
                   className={`flex items-center justify-between p-5 rounded-[24px] border transition-all ${
                     settings.mode === val
